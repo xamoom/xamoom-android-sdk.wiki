@@ -1,7 +1,7 @@
 # Create a new Android Project
 
 # Installation
-
+[ ![Download](https://api.bintray.com/packages/xamoom/maven/xamoom-android-sdk/images/download.svg) ](https://bintray.com/xamoom/maven/xamoom-android-sdk/_latestVersion)
 ## Installation with Gradle
 
 Add in your Gradle in dependencies
@@ -35,7 +35,7 @@ XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentby
 ```
 
 # Install xamoomcontentblocks
-
+[ ![Download](https://api.bintray.com/packages/xamoom/maven/xamoomcontentblocks/images/download.svg) ](https://bintray.com/xamoom/maven/xamoomcontentblocks/_latestVersion)
 ## Installation with Gradle
 
 Add in your Gradle in dependencies
