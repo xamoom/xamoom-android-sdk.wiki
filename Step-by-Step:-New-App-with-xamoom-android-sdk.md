@@ -96,6 +96,7 @@ When you use a contentId or locationIdentifier, it won't load the full content e
 ```java
 xamoomFragment.setLoadFullContent(true);
 ```
+In our backend, you can check the "Unsync" checkbox on every contentBlock. Unsynced contentBlocks won't be transmitted, except you ask for it.
 
 #### Include all StoreLinks
 
