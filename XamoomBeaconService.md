@@ -4,28 +4,6 @@ Besides NFC and QR xamoom is also ready for Beacons. We use iBeacons with our sp
 
 **UUID**: de2b94ae-ed98-11e4-3432-78616d6f6f6d
 
-## Content from Beacons
-
-To get content bound to a beacon, use the [getContentByLocationIdentifier](https://github.com/xamoom/xamoom-android-sdk/wiki/API-Calls#getcontentbylocationidentifierjavalangstring-locationidentifier-boolean-style-boolean-menu-javalangstring-language-apicallback-callback) call. 
-
-**Example**
-
-```java
-XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY)
-.getContentByLocationIdentifier(mBeaconMinor, mBeaconMajor, false, false, null, 
-         new APICallback<ContentByLocationIdentifier>() {
-            @Override
-            public void finished(ContentByLocationIdentifier contentByLocationIdentifier) {
-                Log.v(LOG_TAG, "Works: " + contentByLocationIdentifier.getContent().getTitle());
-            }
-
-            @Override
-            public void error(RetrofitError retrofitError) {
-                Log.v(LOG_TAG, "Error: " + retrofitError.getMessage());
-            }
-        });
-```
-
 ## Setup XamoomBeaconService
 
 With these simple steps, you will be able to monitor & range beacons when the app is in fore- and background.
@@ -131,6 +109,28 @@ Will start the (background)monitoring.
 
 #### stopMonitoringRegion()
 Will stop the (background)monitoring.
+
+## Content from Beacons
+
+To get content bound to a beacon, use the [getContentByLocationIdentifier](https://github.com/xamoom/xamoom-android-sdk/wiki/API-Calls#getcontentbylocationidentifierjavalangstring-locationidentifier-boolean-style-boolean-menu-javalangstring-language-apicallback-callback) call. 
+
+**Example**
+
+```java
+XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY)
+.getContentByLocationIdentifier(mBeaconMinor, mBeaconMajor, false, false, null, 
+         new APICallback<ContentByLocationIdentifier>() {
+            @Override
+            public void finished(ContentByLocationIdentifier contentByLocationIdentifier) {
+                Log.v(LOG_TAG, "Works: " + contentByLocationIdentifier.getContent().getTitle());
+            }
+
+            @Override
+            public void error(RetrofitError retrofitError) {
+                Log.v(LOG_TAG, "Error: " + retrofitError.getMessage());
+            }
+        });
+```
 
 ## Background Notifications
 
