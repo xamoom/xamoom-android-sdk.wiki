@@ -34,7 +34,8 @@ XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentby
 #### Parameters
 | parameter | description 
 | --- | --- |
-| locationIdentifier | LocationIdentifier from the scanned QR or NFC.
+| locationIdentifier | LocationIdentifier from the scanned QR, NFC or Beacon minor id.
+| beaconMajor | Beacon major id, when you want content via beacons
 | style | True for returning xamoom style, else false.
 | menu |  True for returning xamoom menu, else false.
 | language | The language for the response (if available on xamoom-cloud), else systemLanguage. For german: "de". If null == systemLanguage.
@@ -46,7 +47,7 @@ XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentby
 #### Example 
 
 ```java
-XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentByLocationIdentifier(mLocationIdentifier, false, false, null, new APICallback<ContentByLocationIdentifier>() {
+XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentByLocationIdentifier(mLocationIdentifier, null, false, false, null, new APICallback<ContentByLocationIdentifier>() {
             @Override
             public void finished(ContentByLocationIdentifier contentByLocationIdentifier) {
                 Log.v(LOG_TAG, "Works: " + contentByLocationIdentifier.getContent().getTitle());
