@@ -90,24 +90,24 @@ Works exactly the same for `IMMEDIATE_BEACON_BROADCAST`, `NEAR_BEACON_BROADCAST`
 
 **Note:** Call after `XamoomBeaconService.BEACON_SERVICE_CONNECT_BROADCAST`.
 
-#### setBackgroundScanningSpeeds(int betweenScanPeriod, int scanPeriod)
+#### [setBackgroundScanningSpeeds(int betweenScanPeriod, int scanPeriod)](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomBeaconService.html#setBackgroundScanningSpeeds-int-int-)
 Modifies the background scanning speeds in ms. 
 ScanPeriod should not be below 1100ms.
 
-#### setForegroundScanningSpeeds(int betweenScanPeriod, int scanPeriod)
+#### [setForegroundScanningSpeeds(int betweenScanPeriod, int scanPeriod)](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomBeaconService.html#setForegroundScanningSpeeds-int-int-)
 Modifies the foreground scanning speeds in ms.
 ScanPeriod should not be below 1100ms.
 
-#### startRangingBeacons()
+#### [startRangingBeacons()](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomBeaconService.html#startRangingBeacons--)
 Will start the ranging of beacons.
 
-#### stopRangingBeacons()
+#### [stopRangingBeacons()](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomBeaconService.html#stopRangingBeacons--)
 Will stop the ranging of beacons
 
-#### startMonitoringRegion()
+#### [startMonitoringRegion()](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomBeaconService.html#startMonitoringRegion--)
 Will start the (background)monitoring.
 
-#### stopMonitoringRegion()
+#### [stopMonitoringRegion()](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomBeaconService.html#stopMonitoringRegion--)
 Will stop the (background)monitoring.
 
 ## Content from Beacons
