@@ -46,6 +46,28 @@ Add in your Gradle in dependencies
 
 Get an apiKey and set it up like in the [google docs](https://developers.google.com/maps/documentation/android/signup).
 
+## Get location permission
+
+XamoomContentFragment needs the location [runtime permission](http://developer.android.com/training/permissions/requesting.html).
+
+```java
+// Here, thisActivity is the current activity
+if (ContextCompat.checkSelfPermission(thisActivity,
+                Manifest.permission.ACCESS_FINE_LOCATION)
+        != PackageManager.PERMISSION_GRANTED) {
+
+    // Should we show an explanation?
+    if (ActivityCompat.shouldShowRequestPermissionRationale(thisActivity,
+            Manifest.permission.ACCESS_FINE_LOCATION)) {
+        // Show an expanation to the user *asynchronously* -- don't block
+    } else {
+        ActivityCompat.requestPermissions(thisActivity,
+                new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                LOCATION_PERMISSION_CODE);
+    }
+}
+```
+
 ## Use the XamoomContentFragment
 
 After setting everything up you can use the XamoomContentFragment to display content.
