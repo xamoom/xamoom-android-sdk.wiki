@@ -71,7 +71,7 @@ XamoomBeaconService will now send you broadcasts when:
 
 **FOUND_BEACON_BROADCAST Example**
 
-ArrayList<Beacon> is *unsorted*.
+`ArrayList<Beacon> beacons` is *unsorted*.
 
 ```java
 ...
