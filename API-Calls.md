@@ -1,4 +1,4 @@
-### [getContentbyIdFull(java.lang.String contentId, boolean style, boolean menu, java.lang.String language, boolean full, APICallback<ContentById> callback)](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/xamoom_android_sdk/xamoom_android_sdk/api/XamoomEndUserApi.html#getContentbyIdFull-java.lang.String-boolean-boolean-java.lang.String-boolean-com.xamoom.xamoom_android_sdk.xamoom_android_sdk.api.APICallback-)
+### [getContentbyId(java.lang.String contentId, boolean style, boolean menu, java.lang.String language, boolean full, boolean preview, APICallback<ContentById> callback)](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomEndUserApi.html#getContentbyId-java.lang.String-boolean-boolean-java.lang.String-boolean-boolean-com.xamoom.android.APICallback-)
 
 #### Parameters
 | parameter | description 
@@ -8,15 +8,16 @@
 | menu |  True for returning xamoom menu, else false.
 | language | The language for the response (if available on xamoom-cloud), else systemLanguage. For german: "de". If null == systemLanguage.
 | full | True or false for returning “unsynced” data or not
+| preview | True to don't add to statistics
 | APICallback	| [APICallback](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/APICallback.html)
 
 #### Response
-[ContentById](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/xamoom_android_sdk/xamoom_android_sdk/api/mapping/ContentById.html)
+[ContentById](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/mapping/ContentById.html)
 
 #### Example 
 
 ```java
-XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentbyIdFull(mContentId, false, false, null, true, new APICallback<ContentById>() {
+XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentbyId(mContentId, false, false, null, true, false, new APICallback<ContentById>() {
             @Override
             public void finished(ContentById contentById) {
                 Log.v(LOG_TAG, "Works: " + contentById.getContent().getTitle());
@@ -29,7 +30,7 @@ XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentby
         });
 ```
 
-### [getContentByLocationIdentifier(java.lang.String locationIdentifier, boolean style, boolean menu, java.lang.String language, APICallback<ContentByLocationIdentifier> callback](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomEndUserApi.html#getContentByLocationIdentifier-java.lang.String-boolean-boolean-java.lang.String-com.xamoom.android.APICallback-)
+### [getContentByLocationIdentifier(java.lang.String locationIdentifier, boolean style, boolean menu, java.lang.String language, APICallback<ContentByLocationIdentifier> callback](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomEndUserApi.html#getContentByLocationIdentifier-java.lang.String-java.lang.String-boolean-boolean-java.lang.String-com.xamoom.android.APICallback-)
 
 #### Parameters
 | parameter | description 
@@ -89,14 +90,14 @@ XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentBy
         });
 ```
 
-### [getSpotMap(java.lang.String systemId, java.lang.String[] mapTags, java.lang.String language, APICallback<SpotMap> callback)](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomEndUserApi.html#getSpotMap-java.lang.String-java.lang.String:A-java.lang.String-com.xamoom.android.APICallback-)
+### [getSpotMap(java.lang.String[] mapTags, java.lang.String language, APICallback<SpotMap> callback)](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/XamoomEndUserApi.html#getSpotMap-java.lang.String:A-java.lang.String-boolean-com.xamoom.android.APICallback-)
 
 #### Parameters
 | parameter | description 
 | --- | --- |
-| systemId | When calling with an API Key, can be 0.
 | mapTags | StringArray with mapTags you want to display.
 | language | The language for the response (if available on xamoom-cloud), else systemLanguage. For german: "de". If null == systemLanguage.
+| withContent | True to get connected content
 | APICallback	| [APICallback](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/APICallback.html)
 
 #### Response
@@ -105,7 +106,7 @@ XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getContentBy
 #### Example 
 
 ```java
-XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getSpotMap(null, new String[]{"stw"}, null, new APICallback<SpotMap>() {
+XamoomEndUserApi.getInstance(this.getApplicationContext(), API_KEY).getSpotMap(new String[]{"stw"}, null, false, new APICallback<SpotMap>() {
             @Override
             public void finished(SpotMap spotMap) {
                 Log.v(LOG_TAG, "Works: " + spotMap.getItems().size());
