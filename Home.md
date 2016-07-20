@@ -8,7 +8,6 @@ xamoom connects physical places and real life objects with content items. This m
 # Getting Started
 - [API Documentation](http://xamoom.github.io/xamoom-android-sdk/docs/com/xamoom/android/xamoomsdk/EnduserApi.html)
 - [API Calls](https://github.com/xamoom/xamoom-android-sdk/wiki/API-Calls)
-- [Step by Step Guide](https://github.com/xamoom/xamoom-android-sdk/wiki/Step-by-Step-Guide)
 
 # App Showcase
 - [pingeb.org App for Android](https://github.com/xamoom/xamoom-pingeborg-android)
