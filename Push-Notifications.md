@@ -37,14 +37,11 @@ You can also change the default notification displayed by our SDK.
 You can change what happens, when your user clicks the notification.
 
 1. Create new class and extend `BroadcastReceiver`
-2. Add the receiver to your `AndroidManifest.xml`
+2. Add the receiver & meta-data with your class to your `AndroidManifest.xml`
   ```xml
-  <receiver android:name=".NotificationHandler">
-      <intent-filter>
-          <action android:name="XAMOOM_PUSH_HANDLER"></action>
-      </intent-filter>
-      </receiver>
-  <meta-data android:name="XAMOOM_PUSH_HANDLE" android:value="NotificationHandler"/>
+  <receiver android:name=".NotificationHandler"></receiver>
+  <meta-data android:name="XAMOOM_PUSH_HANDLE"
+             android:value="com.xamoom.android.xamoomsdkexample.NotificationHandler"/>
   ```
 3. The intent extras will contain a xamoom contentId
   ```
