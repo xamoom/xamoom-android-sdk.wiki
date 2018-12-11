@@ -11,7 +11,7 @@ if (token != null) {
    SharedPreferences sharedPref = getApplicationContext().getSharedPreferences(PushDeviceUtil.PREFES_NAME, Context.MODE_PRIVATE);
    PushDeviceUtil util = new PushDeviceUtil(sharedPref);
    util.storeToken(token)
-   EnduserApi("your-api-key", context).pushDevice(util);
+   new EnduserApi("your-api-key", context).pushDevice(util);
 }
 ```
 5. Like FCM Documentation implement a FirebaseInstanceIdService class and save the refreshed or new token in onTokenRefresh method.
@@ -24,7 +24,7 @@ public fun onTokenRefresh() {
    SharedPreferences sharedPref = applicationContext.getSharedPreferences(PushDeviceUtil.PREFES_NAME, Context.MODE_PRIVATE)
    PushDeviceUtil util = new PushDeviceUtil(sharedPref);
    util.storeToken(token)
-   EnduserApi("your-api-key", context).pushDevice(util);
+   new EnduserApi("your-api-key", context).pushDevice(util);
 }
 ```
 6. Create a Geofence Broadcast Receiver for reacting on location changes.
@@ -71,47 +71,3 @@ private void updateLocation() {
         }
     }
 ```
-
-#### Setup Notifications
-
-1. Add our provided APPID & your Firebase App Project id to your `AndroidManifest.xml`
-
-  **HINT:** The `PW_PROJECT_ID` must start with an **A**.
-
-  ```xml
-  <meta-data android:name="PW_APPID" android:value="XXXXX-XXXXX" />
-  <meta-data android:name="PW_PROJECT_ID" android:value="A123456789012" />
-  ```
-2. Extend your `MainActivity` with the `XamoomPushActivity`
-
-
-Now your app will automatically show push notifications and open your app if you click your application.
-
-#### Custom Notification Factory
-
-You can also change the default notification displayed by our SDK.
-
-1. Create a new class and extend the `XamoomNotificationFactory`
-2. Register the custom factory in your MainActivity
-  ```java
-  registerNotificationFactory(new CustomNotification());
-  ```
-3. Override the `onGenerateNotification` method
-4. Create your notification and return it
-
-#### Custom Notification Handler
-
-You can change what happens, when your user clicks the notification.
-
-1. Create new class and extend `BroadcastReceiver`
-2. Add the receiver & meta-data with your class to your `AndroidManifest.xml`
-  ```xml
-  <receiver android:name=".NotificationHandler"></receiver>
-  <meta-data android:name="XAMOOM_PUSH_HANDLE"
-             android:value="com.xamoom.android.xamoomsdkexample.NotificationHandler"/>
-  ```
-3. The intent extras will contain a xamoom contentId
-  ```
-  String contentId = intent.getExtras().getString(XamoomPushActivity.CONTENT_ID_NAME)
-  ```
-4. Start whatever Activity you like
