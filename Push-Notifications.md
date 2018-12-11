@@ -2,8 +2,19 @@
 
 1. Enable FCM [Firebase Console](https://accounts.google.com/signin/v2/sl/pwd?passive=1209600&osid=1&continue=https%3A%2F%2Fconsole.firebase.google.com%2Fu%2F0%2F&followup=https%3A%2F%2Fconsole.firebase.google.com%2Fu%2F0%2F&authuser=0&flowName=GlifWebSignIn&flowEntry=ServiceLogin)
 2. Create an App if you don't have one
-3. In the Settings copy & save the `Firebase Cloud Messaging Token` and `Sender ID`
-4. Send this data to us
+3. Register your Firebase app in your MainActivity (like Firebase Documentation)
+4. Check for existing token, if a token exists save this token in PushDeviceUtil.
+```java
+String token = FirebaseInstanceId.getInstance().getToken();
+
+        if (token != null) {
+            SharedPreferences sharedPref = getApplicationContext().getSharedPreferences(PushDeviceUtil.PREFES_NAME,
+                    Context.MODE_PRIVATE);
+            PushDeviceUtil util = new PushDeviceUtil(sharedPref);
+            util.storeToken(token);
+            ApiUtil.getInstance().enduserApi.pushDevice(util);
+        }
+```
 
 #### Setup Notifications
 
