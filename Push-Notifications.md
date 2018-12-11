@@ -71,3 +71,24 @@ private void updateLocation() {
         }
     }
 ```
+7. Receiving Geo Push Notification with a FirebaseMessagingService. Implementation like FCM Documentation.
+  ```java
+public class FCMService extends FirebaseMessagingService {
+    
+    @Override
+    public void onMessageReceived(RemoteMessage remoteMessage) {
+        super.onMessageReceived(remoteMessage);
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+        String contentId = remoteMessage.getData().get("content-id");
+
+        Notification notification = remoteMessage.getNotification();
+
+        if (contentId != null && notification != null) {
+            String notificationTitle = notification.getTitle();
+            String notificationBody = notification.getBody();
+
+            // Show your notification display logic 
+        }
+    }
+}
+```
