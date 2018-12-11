@@ -54,19 +54,19 @@ For example to save a content works like this:
 
 ```kotlin
 val manager = OfflineStorageManager.getInstance(applicationContext)
-            try {
-                manager.saveContent(content, false, object: DownloadManager.OnDownloadManagerCompleted() {
-                    override fun completed(urlString: String?) {
-                        Log.v(TAG, "Content image saved: " + urlString);
-                    }
+try {
+   manager.saveContent(content, false, object: DownloadManager.OnDownloadManagerCompleted() {
+      override fun completed(urlString: String?) {
+         Log.v(TAG, "Content image saved: " + urlString);
+      }
 
-                    override fun failed(urlString: String?, downloadError: DownloadError?) {
-                        Log.v(TAG, "Failed saving: " + urlString);
-                    }
-                })
-            } catch (e: MalformedURLException) {
-                e.printStackTrace()
-            }
+      override fun failed(urlString: String?, downloadError: DownloadError?) {
+         Log.v(TAG, "Failed saving: " + urlString);
+      }
+   })    
+} catch (e: MalformedURLException) {
+   e.printStackTrace()
+}
 ```
 
 To get offline saved entities use the `EnduserApi` and set the offline property
