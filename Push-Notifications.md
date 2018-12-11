@@ -92,3 +92,5 @@ public class FCMService extends FirebaseMessagingService {
     }
 }
 ```
+
+**Note:** Every Time the FCM token is refreshing or the user changes the location (for your given distance), you should call **new EnduserApi("your-api-key", context).pushDevice(util)**. This function pushes the user location and the current FCM token and registers the device for receiving Geo Push Notifications from the CMS-System.
