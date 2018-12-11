@@ -32,14 +32,13 @@ To monitor and range beacons use the [Android-Beacon-Library](https://github.com
 Then get your connected content with:
 ```java
 EnduserApi("", applicationContext).getContentByBeacon(MAJOR, MINOR, object : APICallback<Content, List<Error>> {
-                override fun finished(result: Content) {
-                    Log.v(TAG, "Content: " + result;)
-                }
+   override fun finished(result: Content) {
+      Log.v(TAG, "Content: " + result;)
+   }
 
-                override fun error(error: List<Error>) {
-                    
-                }
-            })
+   override fun error(error: List<Error>) {
+   }
+})
 ```
 
 ## Offline
