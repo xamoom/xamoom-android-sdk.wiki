@@ -128,3 +128,41 @@ enduserApi.getContentsByLocation(location, 100, null, null, object : APIListCall
    }
 })
 ```
+
+## Content items within dates
+
+If the "event package" is activated, you can specifiy from and to dates on every content item in ther CMS and query for them by these dates. To do this you set the fromDate and toDate parameter of the query and you will get all content items in this range. You have to set at least one of these dates to make the call work. The fromDate defines the minimum date and the toDate the maximum date of the result set. It's also possible to set a specific spotId you want to filter for, which is also part of the "event package" feature.
+
+```kotlin
+enduserApi.getContentByDates(fromDate, toDate, null, 100, null, null, null, object : APIListCallback<List<Content>, List<Error>> {
+   override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
+      print("Content size: ${result.size}")
+   }
+
+   override fun error(error: List<Error>) {
+      val errorList = error ?: return
+      print("Error: ${errorList[0]}")
+   }
+})
+```
+
+## Recommended Content
+
+xamoom also offers personal recommendations for single users. To make this work it is important that you understand how [Ephemeral Id](https://github.com/xamoom/xamoom.github.io/wiki/Counting-monthly-active-users-and-enhancing-the-user-experience) works and that you also always send the right content reason and all calls. The result of this call changes based on the user's interaction with content and also depending on date and time.
+
+```kotlin
+enduserApi.getContentRecommendations(object : APIListCallback<List<Content>, List<Error>> {
+   override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
+      print("Content size: ${result.size}")
+   }
+
+   override fun error(error: List<Error>) {
+      val errorList = error ?: return
+      print("Error: ${errorList[0]}")
+   }
+```
+
+This call will at most return 10 items and paging as well as sorting is ignored, since it is sorted by how likely it is that this user is interested in a certain item.
+
+## Next Step
+* [Show Pages](https://github.com/xamoom/xamoom-android-sdk/wiki/Show-pages)
