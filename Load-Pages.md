@@ -76,3 +76,55 @@ When you are calling a function, for loading a list of content items you are als
 
 ## Sort
 You can define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [ContentSortFlags](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/Enums/ContentSortFlags.java).
+
+## Content items by tags
+
+In this example we load all content items that have the tag "start". 
+
+```kotlin
+val tags = mutableListOf("start") 
+enduserApi.getContentsByTags(tags, 100, null, null, object : APIListCallback<List<Content>, List<Error>> {
+   override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
+      print("Content size: ${result.size}")
+   }
+
+   override fun error(error: List<Error>) {
+      val errorList = error ?: return
+      print("Error: ${errorList[0]}")
+   }
+})
+```
+
+## Content items by name
+
+You can also load content items with a String as part of their name. This example will return content items with "brand name" as part of their name.
+
+```swift
+enduserApi.searchContentsByName("brand name", 100, null, null, object : APIListCallback<List<Content>, List<Error>> {
+   override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
+      print("Content size: ${result.size}")
+   }
+
+   override fun error(error: List<Error>) {
+      val errorList = error ?: return
+      print("Error: ${errorList[0]}")
+   }
+})
+```
+
+## Content items by location
+
+If you need to get all content items, bound to Spots within 40 meter around a given location, you can call this function of EnduserApi. You only have to set the location and will get a list of Content around the user's location.
+
+```kotlin
+enduserApi.getContentsByLocation(location, 100, null, null, object : APIListCallback<List<Content>, List<Error>> {
+   override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
+      print("Content size: ${result.size}")
+   }
+
+   override fun error(error: List<Error>) {
+      val errorList = error ?: return
+      print("Error: ${errorList[0]}")
+   }
+})
+```
