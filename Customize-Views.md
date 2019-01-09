@@ -56,3 +56,5 @@ Finally you have to register your custom Adapter in XamoomContentFragment. For t
 ```kotlin
 xamoomFragment.contentBlockAdapter.delegatesManager.addDelegate(0, CustomContentBlock0Adapter())
 ```
+
+**Note:** In addDelegate you have to set the correct blockType (0 in our case) for replacing the default adapter with your custom one.
