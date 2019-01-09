@@ -44,5 +44,5 @@ enduserApi.getSystem(object : APICallback<System, List<Error>> {
 For a more details read the [API Model Specification](https://github.com/xamoom/xamoom.github.io/wiki/API-Model-Specifications).
 
 ## Next Steps
-* [Working with Pages](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-pages)
+* [Working with Pages](https://github.com/xamoom/xamoom-android-sdk/wiki/Working-with-pages)
 * [Working with Spots](https://github.com/xamoom/xamoom-ios-sdk/wiki/Working-with-spots)
