@@ -38,3 +38,34 @@ override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
    supportFragmentManager.beginTransaction().replace(R.id.frame_layout, fragment).commit()
 }
 ```  
+
+To show the loaded content in your Fragment, create a [XamoomContentFragment]() instance and show this Fragment in your FrameLayout of the fragments layout resource file.
+
+```kotlin
+val xamoomFragment = XamoomContentFragment.newInstance("YoutubeApiKey")
+xamoomFragment.enduserApi = enduserApi
+xamoomFragment.setContent(content)
+childFragmentManager.beginTransaction().replace(R.id.fragment_frame, xamoomFragment).commit()
+```
+
+## Custom Style
+You are also be able to change the [Style]() by setting the [style]** property of the XamoomContentFragment.
+
+```kotlin
+xamoomFragment.setStyle(yourStyle)
+```
+
+To get your custom style call the **getStyle** function of the EnduserApi class.
+
+```kotlin
+enduserApi.getStyle("systemID", object : APICallback<Style, List<Error>> {
+   override fun finished(result: Style?) {
+      yourStyle = result ?: return
+   }
+
+   override fun error(error: List<Error>?) {
+      val errorList = error ?: return
+      print("Error: ${errorList[0]}")
+   }
+})
+```
