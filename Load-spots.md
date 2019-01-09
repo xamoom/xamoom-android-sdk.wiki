@@ -1,7 +1,6 @@
 In this guide you will learn about all the different ways of loading spots like getting a spot with a given id, by tags, by location or name. All following calls are defined in [EnduserApi](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/EnduserApi.java).
 
 ## Spot by id
-
 There is one way to load one specific spot from our backend and that is by Id.
 
 ```kotlin
