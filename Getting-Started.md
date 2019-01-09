@@ -105,3 +105,6 @@ dependencies {
 
 ### Youtube APIKEY
 Our SDK is able to play Youtube videos. To properly show and play them you have to create your own Youtube APIKEY [here](https://developers.google.com/youtube/android/player/).
+
+## Next Steps
+* [API Calls](https://github.com/xamoom/xamoom-android-sdk/wiki/API-Calls)
