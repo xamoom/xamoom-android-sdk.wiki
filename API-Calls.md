@@ -3,22 +3,39 @@ After you've done that keep on reading of how the [xamoom API](https://github.co
 
 If you finished reading in our API concepts, its time to learn how to use the [EnduserApi](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/EnduserApi.java) and how to handle calls to our backend.
 
-## Make your first call
+## Usage
+
+To get data from our backend you need to use the EnduserApi class. To make it work properly, you only have to create an instance of the EnduserApi class with your APIKEY.
 
 ```kotlin
 val enduserApi = EnduserApi("API_KEY", this)
-enduserApi.getContentsByTags(tags, 1, null, null, object : APIListCallback<List<Content>, List<Error>> {
-   override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
-      print("Content successfully")
+```
+
+EnduserApi functions, handle the api call results with CallbackListeners. There are two different kind of Listeners. The [ApiCallback](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/APICallback.java) should be used when you want to handle single results, like one content and the [ApiListCallback](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/APIListCallback.java) for handling list results, like a list of contents. 
+
+## Handle result
+
+As mentioned earlier there are two ways to handle API Calls result. Both of them are defined as Interfaces and have two functions, **finished** and **error**. The ApiCallback´s finish function has only one parameter, the **result**. The ApiListCallback´s finish function also have the result parameter, but also there are the **cursor** and **hasMore** parameter. This two parameter are needed for handling paging.
+
+In both Interfaces the error function has a list of errors as parameter. These errors are from type [morpheus error](https://github.com/xamoom/Morpheus/blob/master/morpheus/src/main/java/at/rags/morpheus/Error.java), which is also a xamoom class. For using this class you added **'com.xamoom.android:morpheus:0.5.2'** earlier to your dependencies in the app.gradle file.  
+
+## Make your first call
+
+Now its time to make your first call. The best practice is to load your system with the getSystem function of the EnduserApi class.
+
+```kotlin
+enduserApi.getSystem(object : APICallback<System, List<Error>> {
+   override fun finished(result: System?) {
+      val system = result ?: return
+      print("System name: ${system.name}")
    }
 
-   override fun error(error: List<Error>) {
-      print("Content error")
+   override fun error(error: List<Error>?) {
+      val errorList = error ?: return
+      print("Error: ${errorList[0]}")
    }
 })
 ```
-
-EnduserApi functions, handle the api call results with completions. These completions always have a result, an error and additional parameters in multiple cases. All of them are optional, so please implement a null check to avoid NullPointerExceptions.
 
 ## Never hardcode ids!
 
