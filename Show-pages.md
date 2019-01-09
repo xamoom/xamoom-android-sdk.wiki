@@ -39,7 +39,7 @@ override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
 }
 ```  
 
-To show the loaded content in your Fragment, create a [XamoomContentFragment]() instance and show this Fragment in your FrameLayout of the fragments layout resource file.
+To show the loaded content in your Fragment, create a [XamoomContentFragment](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomcontentblocks/XamoomContentFragment.java) instance and show this Fragment in your FrameLayout of the fragments layout resource file.
 
 ```kotlin
 val xamoomFragment = XamoomContentFragment.newInstance("YoutubeApiKey")
@@ -49,7 +49,7 @@ childFragmentManager.beginTransaction().replace(R.id.fragment_frame, xamoomFragm
 ```
 
 ## Custom Style
-You are also be able to change the [Style]() by setting the [style]** property of the XamoomContentFragment.
+You are also be able to change the [Style](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/Resource/Style.java) by setting the [style](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomcontentblocks/XamoomContentFragment.java#L81) property of the XamoomContentFragment.
 
 ```kotlin
 xamoomFragment.setStyle(yourStyle)
