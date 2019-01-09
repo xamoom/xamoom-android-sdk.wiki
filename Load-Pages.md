@@ -61,3 +61,18 @@ enduserApi.getContentByBeacon(MAJOR, MINOR, object : APICallback<Content, List<E
    }
 })
 ```
+
+# Query Content
+
+The SDK also implements calls for loading a list of content items. The result of these calls includes a list of Content, a flag "hasMore", a String "cursor" and an Error. 
+
+## Filter
+When you are calling a function, for loading a list of content items you are also able to filter the result with setting the filter parameter. For this you are using the [Filter](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/Filter.java) class. There you can set up to five different filter options. These options are:
+* name (Fulltext Query)
+* ArrayList of tags (treated as OR)
+* from Date (Event Package)
+* to Date (Event Package)
+* A Spot Id (Event Package)
+
+## Sort
+You can define the ordering, ascending or decending. You can also specify the attribute that should be used to sort the list. All available sorting options are listed in [ContentSortFlags](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/Enums/ContentSortFlags.java).
