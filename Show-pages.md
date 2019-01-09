@@ -69,3 +69,6 @@ enduserApi.getStyle("systemID", object : APICallback<Style, List<Error>> {
    }
 })
 ```
+
+## Custom ContentBlockViewHolders
+You can also customize how ContentBlocks look, by the following [Customize ContentBlockViewHolders](https://github.com/xamoom/xamoom-android-sdk/wiki/Customize-ContentBlockViewHolders) guide
