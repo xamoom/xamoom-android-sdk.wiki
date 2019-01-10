@@ -3,7 +3,6 @@ Since version 3.0.0 of the SDK you can also save data offline. We use our [FileM
 In the SDK there are two different kind of ways to store data offline. You are able to store files (like Images or Videos) offline or you can store [Content](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/Resource/Content.java) offline.
 	
 ## Offline file
-
 If you want to store a contents image offline, you have to use the FileManager and the DownloadManager classes. 
 
 ### Save files
@@ -42,7 +41,6 @@ val data = fileManager.getFile(imageUrl)
 ```
 
 ### Delete files
-
 You are also able to delete stored files by calling **deleteFile** from FileManger class.
 
 ```kotlin
@@ -50,7 +48,6 @@ fileManager.deleteFile("url")
 ```
 
 ## Offline content
-
 If you want to store a whole content you have to set [EnduserApi´s offline](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/EnduserApi.java#L89) parameter to true.
 
 ```kotlin
