@@ -99,7 +99,7 @@ if (contentId != null) {
 val pendingIntent = PendingIntent.getActivity(context, 0, activityIntent, 0)
 ```
 
-## 7. Notification Intent
+## 7. Notification interaction
 To handle the Notifications Intent you have to check for an intent in your related activity. In the Activity **onCreate** function add the following code part.
 
 ```kotlin
