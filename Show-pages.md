@@ -4,9 +4,9 @@ Every content object contains [contentBlocks](https://github.com/xamoom/xamoom-a
 
 ## Preperations
 
-First of all you have to implement a Fragment, which inherit from **android.support.v4.app.Fragment**. In the layout resource file of the fragment add a **FrameLayout**. This FrameLayout will be the container where the loaded content will be shown later on.
+First of all you have to implement a Fragment, which inherits from **android.support.v4.app.Fragment**. In the layout resource file of the fragment add a **FrameLayout**. This FrameLayout will be the container where the loaded content will be shown in.
 
-Also define an instance of your Fragment in the companion object of the fragment, which get a **Content** and an **EnduserApi**.
+Also create an instance of your Fragment in the companion object of the fragment, which holds a **Content** and an **EnduserApi**.
 
 ```kotlin
 class YourFragment: Fragment() {
@@ -30,7 +30,7 @@ class YourFragment: Fragment() {
 
 ## Show Content
 
-To show your content in the earlier mentioned FrameLayout, you have to load your content in your Activity. After successfully load a content in any kind of way we described in [Load Pages](), you have to create your Fragment in the **finish** function of your calls ApiCallback.
+To show your content, you have to load your content in your Activity. Now create your Fragment in the **finish** function of your call's ApiCallback.
 
 ```kotlin
 override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
@@ -39,7 +39,7 @@ override fun finished(result: List<Content>, cursor: String, hasMore: Boolean) {
 }
 ```  
 
-To show the loaded content in your Fragment, create a [XamoomContentFragment](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomcontentblocks/XamoomContentFragment.java) instance and show this Fragment in your FrameLayout of the fragments layout resource file.
+To show the loaded content in your Fragment, create a [XamoomContentFragment](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomcontentblocks/XamoomContentFragment.java) instance and put this Fragment in your FrameLayout of the fragments layout resource file.
 
 ```kotlin
 val xamoomFragment = XamoomContentFragment.newInstance("YoutubeApiKey")
@@ -55,7 +55,7 @@ You are also be able to change the [Style](https://github.com/xamoom/xamoom-andr
 xamoomFragment.setStyle(yourStyle)
 ```
 
-To get your custom style call the **getStyle** function of the EnduserApi class.
+To get your custom style call the **getStyle** function of the EnduserApi.
 
 ```kotlin
 enduserApi.getStyle("systemID", object : APICallback<Style, List<Error>> {
@@ -71,4 +71,4 @@ enduserApi.getStyle("systemID", object : APICallback<Style, List<Error>> {
 ```
 
 ## Custom ContentBlockViewHolders
-You can also customize how ContentBlocks look, by the following [Customize Views](https://github.com/xamoom/xamoom-android-sdk/wiki/Customize-Views) guide
+You can also customize how ContentBlocks look. See -> [Customize Views](https://github.com/xamoom/xamoom-android-sdk/wiki/Customize-Views)
