@@ -2,7 +2,7 @@ Here you will learn how to setup Gradle and which dependencies are needed to wor
 
 ## Gradle requirements
 
-To work with our SDK you have to use the Google Services with version 3.0.0 and the Gradle build version should be 3.1.3. Below you will find the full implementation. 
+To work with our SDK you have to use the Google Services with version 3.0.0 and the Gradle build version should be 3.1.3.
 
 ```kotlin
 buildscript {
@@ -51,7 +51,7 @@ To work with google-services add the "google-services" on the bottom of the file
 apply plugin: 'com.google.gms.google-services'
 ```
 
-As mentioned the minimum Android SDK versos must be at least 18. The compileSdkVersion should be at least 26. Also enable Multidex for working with multiple dependencies we need later.
+As mentioned the minimum Android SDK version has to be at least 18. The compileSdkVersion should be at least 26. Also enable Multidex.
 
 ```kotlin
     compileSdkVersion 26
@@ -65,7 +65,7 @@ As mentioned the minimum Android SDK versos must be at least 18. The compileSdkV
 
 ### Dependencies
 
-Since gradle 3.+ we have to implement every single dependency our SDK and other third party libraries are using. All of this required dependencies you will find below.
+Since gradle 3.+ we have to add every single dependency of our SDK and the ones of third party libraries. This looks like this.
 
 ```kotlin
 dependencies {
