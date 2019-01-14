@@ -79,19 +79,16 @@ private fun locationLogic() {
 Now the GeofenceBroadcastReceiver will be called every time a user changed the location by SMALLEST_DISPLACEMENT meters.
 
 ### Show Notification
-To show a Notification you have to get the content related data out of the RemoteMessage in **onMessageReceived**  of your FirebaseMessagingService. The contentId will be send in the remoteMessages **data** with "content-id" as key.
+To show a Notification you have to get the content related data out of the RemoteMessage in **onMessageReceived**  of your FirebaseMessagingService. To avoid showing notifications twice, we get all of the notification related parameters, in the "data payload" of the RemoteMessage. This logic also ensure background and foreground handling of the notification. A more detailed description will you find [here](https://firebase.google.com/docs/cloud-messaging/concept-options).
 
 ```kotlin
 override fun onMessageReceived(remoteMessage: RemoteMessage) {
    super.onMessageReceived(remoteMessage)
    sharedPreferences = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-   val contentId = remoteMessage.data["content-id"]
-   val notification = remoteMessage.notification
-   
-   val contentId = remoteMessage.data["content-id"] ?: return
-   val notification = remoteMessage.notification ?: return
-   val notificationTitle = notification.title ?: "Default Title"
-   val notificationBody = notification.body ?: "Default Body"
+   val data = remoteMessage.data ?: return
+   val contentId = data["content-id"]
+   val title = data["title"]
+   val body = data["body"]
 
    //Show notification logic here
 }
