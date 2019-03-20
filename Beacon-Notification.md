@@ -3,7 +3,7 @@ Once you have implemented the Beacon logic and you successfully ranged your beac
 To show this Notifications read in [LocalBroadcastManager](https://developer.android.com/reference/android/support/v4/content/LocalBroadcastManager), [BroadcastReceiver](https://developer.android.com/reference/android/content/BroadcastReceiver) and Androids [Notification implementation guide](https://developer.android.com/training/notify-user/build-notification). 
 
 ## 1. Create a BroadcastReceiver
-The best place to show a Notification is after successfully ranged a beacon. As described in [Beacons]() you can use your "mFoundBEaconReceiver" to handle the Notification logic.
+The best place to show a Notification, is after rangeing a beacon successfully. As described in [Beacons](https://github.com/xamoom/xamoom-android-sdk/wiki/Beacons) you can use the "mFoundBeaconReceiver" to show a Notification.
 
 ```kotlin 
 LocalBroadcastManager.getInstance(mContext).registerReceiver(mFoundBeaconsReceiver,
@@ -22,7 +22,7 @@ private val mFoundBeaconsReceiver = object : BroadcastReceiver() {
 ```
 
 ## 2. Show Notification
-Now you have to implement Android´s NotificationCenter logic for your own. The only adjustment you have to do is, to add an intent which have the loaded contentId as extra parameter. Add this Intent as PendingIntent of your Notification. The extras key should be defined in the Activity you want to handle the incoming intent later.
+Now you have to implement Android´s NotificationCenter logic for your own. The only adjustment you have to do, is to add an intent which have the loaded contentId as extra parameter. Add this Intent as PendingIntent of your Notification. The extras key should be defined in the Activity you want to handle the incoming intent later.
 
 ```kotlin
 val activityIntent = Intent(context, YourActivity::class.java)
