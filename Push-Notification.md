@@ -1,11 +1,11 @@
 In this topic you will learn how to handle Push Notification, register a device for GeoPush and how to handle GeoPush.
 
 With our push notification service you can either send a notification to every user, or just a selected group of users who are in a certain radius around a point.
-To handle them in your app, you have to use our PushService, PushTokenListener and GeofenceBroadcastReceiver classes. With this classes you have not to implement all FCM service classes for your own, you just have to create your google-service.json file and register your app. For this follow the [Fire Base Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/android/client) instructions.
+To handle them in your app, you have to use our PushService, PushTokenListener and GeofenceBroadcastReceiver classes. When using these classes you just have to create your google-service.json file and register your app for [FCM](https://firebase.google.com/docs/cloud-messaging/android/client).
 
 ## Implementation
 
-This three classes will handle all of your FCM logic. PushService will handle the received message, PushTokenListener handles the FCM token refresh and GeofenceBroadcastReceiver handles the user location updates for you. You only have to implement following lines to your Manifest.
+For using the SDK´s FCM related classes, you have to register them in the Manifest.
 
 ```html
 <service
@@ -61,7 +61,7 @@ Now the GeofenceBroadcastReceiver will be called every time a user changed the l
 
 ### PushService
 
-As mentioned earlier PushService handles the received FCM messages and sends an Intent via LocationBroadcastManager with the message related data (contentId, title, body). To handle this Broadcast implement the following code lines:
+As mentioned earlier, the PushService class handles the received FCM messages. The Service sends a Broadcast with all the related data (contentId, title, body) as Intent extras. To receive this Broadcast implement the following code lines:
 
 ```kotlin
 LocalBroadcastManager.getInstance(mContext).registerReceiver(mNotificationReceived,
@@ -83,7 +83,7 @@ private val mNotificationReceived = object : BroadcastReceiver() {
 }
 ```
 ### Show Notification
-After successfully get the contentId you have to implement Android´s NotificationCenter logic for your own. The only adjustment you have to do is, to add an intent which have the loaded contentId as extra parameter. Add this Intent as PendingIntent of your Notification. The extras key should be defined in the Activity you want to handle the incoming intent later.
+After get the content and its contentId, you have to implement Android´s NotificationCenter logic for your own. The only adjustment you have to do, is to add an intent which have the loaded contentId as extra parameter. Add this Intent as PendingIntent of your Notification. The extras key should be defined in the Activity you want to handle the incoming intent later.
 
 ```kotlin
 val activityIntent = Intent(context, YourActivity::class.java)
@@ -97,7 +97,7 @@ val pendingIntent = PendingIntent.getActivity(context, 0, activityIntent, 0)
 ```
 
 ### Notification interaction
-To handle the Notifications Intent you have to check for an intent in your related activity. In the Activity **onCreate** function add the following code part.
+To handle the Notification Intent you have to check for an intent in your related activity. In the Activity **onCreate** function add the following code part.
 
 ```kotlin
 if (intent != null) {
