@@ -1,6 +1,6 @@
-When you start working with Beacons, first check if all required Beacon informations are available. These informations are the Beacon major ID and the Beacon UUID. Both can be found in the xamoom CMS, just open Markers and select any of your listed markers. Now you can see your app related Beacon UUID and major ID.
+When you start working with Beacons, first check if all required Beacon information are available. These are the Beacon major ID and the Beacon UUID. Both can be found in the xamoom CMS, just open Markers and select any of your listed markers. Now you can see your app related Beacon UUID and major ID.
 
-The xamoom SDK will do all the beacon ranging and loading work for you. To properly setup our XamoomBeaconService class some steps are required.
+If one or more Beacons are ranged, the XamoomBeaconService class will load the connected content item automatically. To properly setup our XamoomBeaconService class some steps are required.
 
 For monitoring and ranging Beacons we use the [alt-beacon-library](https://github.com/AltBeacon/android-beacon-library). Read in this library to properly work with Beacons later on.
 
@@ -14,18 +14,16 @@ val beaconService = XamoomBeaconService.getInstance(getApplicationContext(), api
 
 ## Usage
 
-After setting up the EnduserApi, you have to start the Beacon ranging. 
+After set up the Service class, you have to start the Beacon monitoring. 
 
 ```kotlin
 beaconService.startBeaconService()
 beaconService.automaticRanging = true
 ```
 
-When setting automaticRanging true, the XamoomBeaconService class automatically starts ranging Beacons when didEnterRegion gets called and automatically stops ranging Beacons when didExitRegion gets called. Both functions are from the [alt-beacon-library](https://github.com/AltBeacon/android-beacon-library).
+When setting **automaticRanging** to true, the XamoomBeaconService class automatically starts and stops ranging Beacons. When **didEnterRegion** gets called the Service will start ranging for Beacons and when didExitRegion gets called the Service stops ranging for Beacons. Both functions are from the [alt-beacon-library](https://github.com/AltBeacon/android-beacon-library).
 
-After starting the Service you have the opportunity to implement multiple LocalBroadcastManager. You only have to enter the IntentFilter action with the correct XamoomBeaconService key.
-
-Following IntentFilter actions are available.
+XamoomBeaconService sends multiple broadcasts of Intents for certain reasons. To receive these broadcasts, register them with the specific action key.
 
 ### ENTER_REGION_BROADCAST
 LocalBroadcastManager triggers when user enters a Beacon region.
@@ -44,9 +42,9 @@ LocalBroadcastManager.getInstance(mContext).registerReceiver(mExitRegionReceiver
 ```
 
 ### FOUND_BEACON_BROADCAST
-LocalBroadcastManager triggers when Beacons are ranged and contents for minor ID are available.
+LocalBroadcastManager triggers when Beacons are ranged and content items for minor ID are available.
 
-When the BroadcastReceiver is called, you will get the ranged beacons and the connected contents as extra of the BroadcastReceivers Intent.
+When the BroadcastReceiver is called, you will get the ranged beacons and the connected content items as extra of the BroadcastReceivers Intent.
 
 ```kotlin
 LocalBroadcastManager.getInstance(mContext).registerReceiver(mFoundBeaconsReceiver,
@@ -62,7 +60,7 @@ private val mFoundBeaconsReceiver = object : BroadcastReceiver() {
 }
 ```
 ### NO_BEACON_BROADCAST
-LocalBroadcastManager triggers when Beacons are ranged and no contents for minor ID are available.
+LocalBroadcastManager triggers when Beacons are ranged and no content items for minor ID are available.
 
 ```kotlin
 LocalBroadcastManager.getInstance(mContext).registerReceiver(mNoBeaconsFoundReceiver,
