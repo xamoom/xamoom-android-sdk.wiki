@@ -1,7 +1,7 @@
 In this topic you will learn how to handle Push Notification, register a device for GeoPush and how to handle GeoPush.
 
 With our push notification service you can either send a notification to every user, or just a selected group of users who are in a certain radius around a point.
-To handle them in your app, you have to use our PushService, PushTokenListener and GeofenceBroadcastReceiver classes. When using these classes you just have to create your google-service.json file and register your app for [FCM](https://firebase.google.com/docs/cloud-messaging/android/client).
+To handle them in your app, you have to use our PushService, PushTokenListener and GeofenceBroadcastReceiver classes. When using these classes you just have to create your **google-service.json** file and register your app for [FCM](https://firebase.google.com/docs/cloud-messaging/android/client).
 
 ## Implementation
 
@@ -39,7 +39,7 @@ For using the SDK´s FCM related classes, you have to register them in the Manif
 This class automatically handles the FCM token refresh for you and updates the current [PushDeviceUtil](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/PushDevice/PushDeviceUtil.kt) with the new token.
 
 ### GeofenceBroadcastReceiver
-Now you have to implement the location change interaction logic. For this you have to read in [LocationRequest]() and [LocationService]() first. Before you start to implement this logic you have to create some parameters for the LocationRequest first. This parameters are **LOCATION_INTERVAL**, **WAIT_INTERVAL** and **SMALLEST_DISPLACEMENT**. After defining them you are now able to start implementing the location change logic.
+Now you have to implement the location change interaction logic. Before you start to implement this logic you have to create some parameters for the LocationRequest first. This parameters are **LOCATION_INTERVAL**, **WAIT_INTERVAL** and **SMALLEST_DISPLACEMENT**. After defining them you are now able to start implementing the location change logic.
 
 ```kotlin
 private fun locationLogic() {
@@ -57,7 +57,7 @@ private fun locationLogic() {
 }
 ```
 
-Now the GeofenceBroadcastReceiver will be called every time a user changed the location by SMALLEST_DISPLACEMENT meters.
+Now the GeofenceBroadcastReceiver will be called every time a user changed the location by **SMALLEST_DISPLACEMENT ** meters.
 
 ### PushService
 
