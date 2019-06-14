@@ -73,7 +73,7 @@ enduserApi.getStyle("systemID", object : APICallback<Style, List<Error>> {
 ## Map Customization
 Since SDK version 3.11.4 you are able to style the ContentBlock9ViewHolder for your own. You can set a mapbox style string, the BottomSheets button background and title color when initializing the [XamoomContentFragment](https://github.com/xamoom/xamoom-android-sdk/blob/master/xamoomsdk/src/main/java/com/xamoom/android/xamoomcontentblocks/XamoomContentFragment.java#L123)..
 
-For this you have to use this constructor of XamoomContentfragment.
+For this you have to use this constructor of XamoomContentFragment.
 ```kotlin
 val fragment = XamoomContentFragment.newInstance("API_KEY", Globals.URL_SCHEME, Globals.BEACON_MAJOR.toString(),"mapboxStyleString", "hex-bg-color","hex-title-color")
 ```
