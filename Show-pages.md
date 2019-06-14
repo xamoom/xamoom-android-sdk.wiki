@@ -80,5 +80,26 @@ val fragment = XamoomContentFragment.newInstance("API_KEY", Globals.URL_SCHEME, 
 
 Note: If you are not setting any custom mapbox style string "com.mapbox.mapboxsdk.maps.Style.MAPBOX_STREETS" will be set as default style. 
 
+## Open URLs in your app
+
+We also implemented the functionality for open urls with a given scheme in a WebView without leaving the app. For this follow [this](https://github.com/xamoom/xamoom-android-sdk/wiki/Open-URLs-without-leaving-the-app) guidelines.
+
+## Google Maps Navigation type
+
+You are also able to set the navigation type for Google Maps. Google Maps will automatically be opened when clicking on the "Navigation" FAB of the [bottom sheet behavior](https://github.com/xamoom/xamoom-android-sdk/blob/002186f414f3c8e5a0204be1923c3176d45b7ce9/xamoomsdk/src/main/java/com/xamoom/android/xamoomcontentblocks/Views/CustomMapView.kt#L16). For setting the navigation type following line is required.
+
+```kotlin
+val xamoomFragment = XamoomContentFragment.newInstance("API-KEY", urls, "", com.mapbox.mapboxsdk.maps.Style.LIGHT, "#ABCDEF", "#FEDCBA", "w")
+```
+
+Following navigation types are available:
+* Walking = "w"
+* Driving = "c"
+* Bike = "b"
+
+The default navigation type is Walking.
+
 ## Custom ContentBlockViewHolders
-You can also customize how ContentBlocks look. See -> [Customize Views](https://github.com/xamoom/xamoom-android-sdk/wiki/Customize-Views)
+There are two different ways to customize the SDK´s ViewHolder. The first option is to implement your own ContentBlockAdapters and ViewHolders. This is recommended when you want to use a custom UI. For this way read in [this](https://github.com/xamoom/xamoom-android-sdk/wiki/Customize-Views) guide.
+The second way is to use the default UI but set your custom coloring for them. This is described in [this](https://github.com/xamoom/xamoom-android-sdk/wiki/Custom-ContentBlockCells-Colors) topic.
+
