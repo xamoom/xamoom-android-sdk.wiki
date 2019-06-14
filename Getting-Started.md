@@ -1,4 +1,9 @@
-Here you will learn how to setup Gradle and which dependencies are needed to work with the SDK.  
+Here you will learn how to setup Gradle and which dependencies are needed to work with the SDK.
+
+## Installation
+```kotlin
+implementation 'com.xamoom.android:xamoomsdk:3.11.4'
+```
 
 ## Gradle requirements
 
@@ -85,7 +90,6 @@ dependencies {
     implementation 'com.google.dagger:dagger-android:2.15'
     implementation 'com.google.dagger:dagger-android-support:2.15'
     implementation 'com.google.android.exoplayer:exoplayer-core:2.6.1'
-    implementation 'com.xamoom.android:xamoomsdk:3.10.6'
     implementation 'com.xamoom.android:morpheus:0.5.2'
     implementation 'com.xamoom.android:htmltextview:1.0.9'
     implementation 'com.squareup.retrofit2:converter-scalars:2.1.0'
@@ -95,6 +99,8 @@ dependencies {
     implementation 'com.github.bumptech.glide:glide:3.7.0'
     implementation 'org.altbeacon:android-beacon-library:2.15'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'com.mapbox.mapboxsdk:mapbox-android-sdk:7.2.0'
+    implementation 'com.jakewharton.timber:timber:4.7.1'
     kapt 'com.google.dagger:dagger-compiler:2.15'
     kapt 'com.jakewharton:butterknife-compiler:8.5.1'
     annotationProcessor 'com.google.dagger:dagger-compiler:2.15'
