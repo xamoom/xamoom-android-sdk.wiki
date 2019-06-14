@@ -7,7 +7,7 @@ For using this functionality you have to set the URL scheme parameter as ArrayLi
 
 ```kotlin
 val urls = arrayListOf("apple.com", "google.com")
-val fragment = XamoomContentFragment.newInstance("AIzaSyADQSCBFt8AMfN0mcs9mCXlvaV6VUd_L3E", urls)
+val fragment = XamoomContentFragment.newInstance("API-KEY", urls)
 ```
 
 Note: Like in this example, https://www.apple.com and https://developer.apple.com will be opened in the WebView because the URL contains "apple.com"
