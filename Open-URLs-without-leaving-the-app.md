@@ -11,3 +11,7 @@ val fragment = XamoomContentFragment.newInstance("API-KEY", urls)
 ```
 
 Note: Like in this example, https://www.apple.com and https://developer.apple.com will be opened in the WebView because the URL contains "apple.com"
+
+## http
+
+Since SDK version 3.11.14, all urls starting with **http** will be replaced by **https** urls.
