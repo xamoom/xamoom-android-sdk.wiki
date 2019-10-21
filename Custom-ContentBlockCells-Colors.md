@@ -71,6 +71,8 @@ You are able to customize the SDK´s [AudioViewHolder](https://github.com/xamoom
         <item name="calendar_tint_color">@color/color_accent</item>
         <item name="contact_background_color">@color/color_primary</item>
         <item name="contact_tint_color">@color/color_accent</item>
+        <item name="gpx_background_color">@color/color_primary</item>
+        <item name="gpx_tint_color">@color/color_accent </item>
         <item name="default_background_color">@color/color_primary</item>
         <item name="default_tint_color">@color/color_accent</item>
     </style>
@@ -87,6 +89,13 @@ You are able to customize the SDK´s [AudioViewHolder](https://github.com/xamoom
     <style name="ContentBlocksTheme.Content.Title" parent="ContentBlocksTheme">
         <item name="android:textColor">@color/color_accent</item>
     </style>
+
+    <style name="ContentBlocksTheme.Event" parent="ContentBlocksTheme">
+        <item name="event_calendar_background_color">@color/color_primary</item>
+        <item name="event_calendar_tint_color">@color/color_accent </item>
+        <item name="event_navigation_background_color">@color/color_primary</item>
+        <item name="event_navigation_tint_color">@color/color_accent </item>
+    </style>
 ```
 
 ## MapViewHolder 
@@ -96,3 +105,12 @@ It is also possible to set the colors for the MapViewHolder´s BottomSheet Butto
 val colorPrimary = resources.getString(R.color.color_primary)
 val fragment = XamoomContentFragment.newInstance("AIzaSyADQSCBFt8AMfN0mcs9mCXlvaV6VUd_L3E", Globals.URL_SCHEME, Globals.BEACON_MAJOR.toString(), null, colorPrimary, colorPrimary)
 ```
+
+## XamoomContentWebViewActivity
+Also you are able to style the navigation bar tint color in XamoomContentWebViewActivity. For this you have to set your app main colors (primary, primary_dark and accent) in the **ColorHelper** class. This class automatically checks your colors and set the *barFontColor** to black or white depending on your primary color.
+
+```kotlin
+ColorHelper.getInstance(context, R.color.color_primary, R.color.color_primary_dark, R.color.color_accent)
+```
+
+The best place to call this, is in the MainActivity class of your project. If you do not use this class the default tint color os white.
