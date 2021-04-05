@@ -2,7 +2,8 @@ Here you will learn how to setup Gradle and which dependencies are needed to wor
 
 ## Installation
 ```kotlin
-implementation 'com.xamoom.android:xamoomsdk:3.11.15'
+You should download the project and import it to your working project:
+implementation project(':xamoomsdk')
 ```
 
 ## Gradle requirements
