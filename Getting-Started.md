@@ -12,7 +12,7 @@ To work with our SDK you have to use the Google Services with version 3.0.0 and 
 
 ```kotlin
 buildscript {
-    ext.kotlin_version = '1.2.50'
+    ext.kotlin_version = '1.3.72'
     repositories {
         jcenter()
         maven {
