@@ -1,4 +1,5 @@
-**Deprecated**
+## Deprecated
+Replaced by: https://github.com/xamoom/xamoom-android-sdk/blob/dev/xamoomsdk/src/main/java/com/xamoom/android/xamoomsdk/BeaconService.kt
 
 When you start working with Beacons, first check if all required Beacon information are available. These are the Beacon major ID and the Beacon UUID. Both can be found in the xamoom CMS, just open Markers and select any of your listed markers. Now you can see your app related Beacon UUID and major ID.
 
