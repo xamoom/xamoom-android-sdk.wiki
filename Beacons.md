@@ -1,3 +1,5 @@
+**Deprecated**
+
 When you start working with Beacons, first check if all required Beacon information are available. These are the Beacon major ID and the Beacon UUID. Both can be found in the xamoom CMS, just open Markers and select any of your listed markers. Now you can see your app related Beacon UUID and major ID.
 
 If one or more Beacons are ranged, the XamoomBeaconService class will load the connected content item automatically. To properly setup our XamoomBeaconService class some steps are required.
